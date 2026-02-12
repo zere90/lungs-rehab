@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест по материалу</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<script src="auth-check.js"></script>
+<style>
+  body{
+    background-image: url("https://cdn.pixabay.com/photo/2020/02/13/05/53/coronavirus-4844592_1280.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* затемнение/плёнка, чтобы текст читался */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* чтобы контент был поверх */
+  .container{
+    position: relative;
+    z-index: 1;
+  }
+
+  /* если на странице есть большой заголовок */
+  .page-title{
+    text-align:center;
+    margin: 22px 0 14px;
+    color: #fff;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.65);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    font-size: 34px;
+  }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <a href="index.html">Реабилитация лёгких</a>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="education.html">Обучение</a>
+      <a href="news.html">Новости</a> 
+      <a href="profile.html">Личный кабинет</a>
+    </nav>
+    <div class="burger" onclick="toggleMenu()">☰</div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Главная</a>
+    <a href="education.html">Обучение</a>
+    <a href="news.html">Новости</a> 
+    <a href="profile.html">Личный кабинет</a>
+  </div>
+</header>
+
+<section class="test-section">
+  <div class="container">
+    <h1 class="section-title">Итоговый тест по программе реабилитации</h1>
+    
+    <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+      <p style="margin: 0;">
+        <strong>ℹ️ Инструкция:</strong> Ответьте на все вопросы. 
+        Для получения сертификата необходимо набрать минимум <strong>5 правильных ответов из 7</strong>.
+      </p>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div id="result" class="result-box"></div>
+  </div>
+</section>
+
+<script src="menu.js"></script>
+<script>
+checkAuth();
+
+// Вопросы с правильными ответами
+const questions = [
+  {
+    id: 1,
+    text: '1. Основная цель реабилитации после лечения рака лёгких:',
+    answers: [
+      { text: 'Улучшение качества жизни и восстановление функции лёгких', correct: true },
+      { text: 'Назначение новых лекарств', correct: false },
+      { text: 'Исключительно хирургическое лечение', correct: false },
+      { text: 'Полный отказ от физической активности', correct: false }
+    ]
+  },
+  {
+    id: 2,
+    text: '2. Дыхательные упражнения способствуют:',
+    answers: [
+      { text: 'Улучшению вентиляции лёгких', correct: true },
+      { text: 'Повышению температуры тела', correct: false },
+      { text: 'Снижению давления', correct: false },
+      { text: 'Увеличению массы тела', correct: false }
+    ]
+  },
+  {
+    id: 3,
+    text: '3. Физическая активность должна быть:',
+    answers: [
+      { text: 'Постепенной и контролируемой', correct: true },
+      { text: 'Интенсивной без ограничений', correct: false },
+      { text: 'Исключена полностью', correct: false },
+      { text: 'Только силовые тренировки', correct: false }
+    ]
+  },
+  {
+    id: 4,
+    text: '4. Рацион питания должен включать:',
+    answers: [
+      { text: 'Белки, витамины и достаточное количество жидкости', correct: true },
+      { text: 'Только углеводы', correct: false },
+      { text: 'Жирную пищу', correct: false },
+      { text: 'Полный отказ от еды', correct: false }
+    ]
+  },
+  {
+    id: 5,
+    text: '5. Психологическая поддержка важна потому что:',
+    answers: [
+      { text: 'Помогает снизить стресс и адаптироваться', correct: true },
+      { text: 'Не влияет на восстановление', correct: false },
+      { text: 'Увеличивает нагрузку', correct: false },
+      { text: 'Заменяет упражнения', correct: false }
+    ]
+  },
+  {
+    id: 6,
+    text: '6. Самоконтроль симптомов позволяет:',
+    answers: [
+      { text: 'Корректировать программу восстановления', correct: true },
+      { text: 'Игнорировать рекомендации врача', correct: false },
+      { text: 'Отказаться от лечения', correct: false },
+      { text: 'Увеличить стресс', correct: false }
+    ]
+  },
+  {
+    id: 7,
+    text: '7. Завершение программы подтверждается:',
+    answers: [
+      { text: 'Получением сертификата', correct: true },
+      { text: 'Устным подтверждением', correct: false },
+      { text: 'Просмотром видео', correct: false },
+      { text: 'Регистрацией', correct: false }
+    ]
+  }
+];
+
+// Функция перемешивания массива (Fisher-Yates shuffle)
+function shuffleArray(array) {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+}
+
+// Генерируем HTML для теста с перемешанными ответами
+function generateQuiz() {
+  console.log('🎲 Генерация теста с рандомизацией ответов...');
+  const form = document.getElementById('quizForm');
+  let html = '';
+
+  questions.forEach((question, index) => {
+    // Перемешиваем ответы для каждого вопроса
+    const shuffledAnswers = shuffleArray(question.answers);
+    
+    console.log(`Вопрос ${question.id}:`, {
+      'Оригинальный порядок': question.answers.map(a => a.text.substring(0, 30)),
+      'Перемешанный порядок': shuffledAnswers.map(a => a.text.substring(0, 30))
+    });
+    
+    html += `
+      <div class="question-card">
+        <p><strong>${question.text}</strong></p>
+        ${shuffledAnswers.map((answer, answerIndex) => `
+          <label style="display: block; margin: 10px 0; cursor: pointer;">
+            <input type="radio" name="q${question.id}" value="${answer.correct ? '1' : '0'}" 
+                   style="margin-right: 10px;">
+            ${answer.text}
+          </label>
+        `).join('')}
+      </div>
+    `;
+  });
+
+  html += `
+    <div style="text-align: center; margin-top: 30px;">
+      <button type="button" class="btn" onclick="submitTest()">
+        ✅ Завершить тест и получить результат
+      </button>
+    </div>
+  `;
+
+  form.innerHTML = html;
+  console.log('✅ Тест сгенерирован с перемешанными ответами!');
+}
+
+// Отправка теста
+async function submitTest() {
+  let score = 0;
+  let totalQuestions = questions.length;
+  let answers = {};
+  let allAnswered = true;
+
+  // Проверяем ответы
+  for (let i = 1; i <= totalQuestions; i++) {
+    const radios = document.getElementsByName('q' + i);
+    let answered = false;
+
+    for (let radio of radios) {
+      if (radio.checked) {
+        answered = true;
+        const value = Number(radio.value);
+        score += value;
+        answers['q' + i] = value;
+        break;
+      }
+    }
+
+    if (!answered) {
+      allAnswered = false;
+      break;
+    }
+  }
+
+  if (!allAnswered) {
+    alert('❌ Пожалуйста, ответьте на все вопросы!');
+    return;
+  }
+
+  // Отправляем результат на сервер
+  try {
+    const response = await fetch('/api/test/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        score: score,
+        total_questions: totalQuestions,
+        answers: JSON.stringify(answers)
+      })
+    });
+
+    if (response.ok) {
+      const passed = score >= 5;
+      
+      if (passed) {
+        // Показываем успех и перенаправляем на сертификат
+        showResult(`
+          <div style="background: #c8e6c9; padding: 30px; border-radius: 15px; text-align: center;">
+            <h2 style="color: #2e7d32; margin: 0 0 15px 0;">🎉 Поздравляем!</h2>
+            <p style="font-size: 1.2em; margin: 0 0 10px 0;">
+              Вы успешно прошли тест!
+            </p>
+            <p style="font-size: 1.5em; font-weight: bold; margin: 0 0 20px 0; color: #2e7d32;">
+              Ваш результат: ${score} из ${totalQuestions}
+            </p>
+            <p style="margin: 0 0 20px 0;">
+              Переходим к получению сертификата...
+            </p>
+          </div>
+        `);
+        
+        setTimeout(() => {
+          window.location.href = 'certificate.html';
+        }, 2000);
+        
+      } else {
+        // Показываем результат с предложением попробовать снова
+        showResult(`
+          <div style="background: #ffcdd2; padding: 30px; border-radius: 15px; text-align: center;">
+            <h2 style="color: #c62828; margin: 0 0 15px 0;">😔 Недостаточно баллов</h2>
+            <p style="font-size: 1.2em; margin: 0 0 10px 0;">
+              Ваш результат: ${score} из ${totalQuestions}
+            </p>
+            <p style="margin: 0 0 20px 0;">
+              Для получения сертификата необходимо минимум <strong>5 правильных ответов</strong>.
+            </p>
+            <p style="margin: 0;">
+              Рекомендуем повторить материал и попробовать снова.
+            </p>
+            <button onclick="location.reload()" class="btn" style="margin-top: 20px;">
+              🔄 Попробовать снова
+            </button>
+            <button onclick="location.href='education.html'" class="btn" style="margin-top: 20px; margin-left: 10px; background: white; color: var(--primary); border: 2px solid var(--primary);">
+              📚 Повторить материал
+            </button>
+          </div>
+        `);
+      }
+    } else {
+      throw new Error('Ошибка отправки результатов');
+    }
+  } catch (error) {
+    console.error('Ошибка:', error);
+    alert('❌ Ошибка отправки теста. Попробуйте еще раз.');
+  }
+}
+
+function showResult(html) {
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = html;
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Генерируем тест при загрузке страницы
+window.addEventListener('DOMContentLoaded', generateQuiz);
+</script>
+
+</body>
+</html>

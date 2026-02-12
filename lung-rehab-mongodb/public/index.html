@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Реабилитация лёгких - Образовательная платформа</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="auth-check.js"></script>
+  <style>
+  body{
+    background-image: url("https://cdn.pixabay.com/photo/2020/02/13/05/53/coronavirus-4844592_1280.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* затемнение/плёнка, чтобы текст читался */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* чтобы контент был поверх */
+  .container{
+    position: relative;
+    z-index: 1;
+  }
+
+  /* если на странице есть большой заголовок */
+  .page-title{
+    text-align:center;
+    margin: 22px 0 14px;
+    color: #fff;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.65);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    font-size: 34px;
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- ВАРИАНТ 3: ПРЕМИУМ МОДАЛЬНОЕ ОКНО (КРАСИВОЕ!) -->
+<!-- Добавь этот код в index.html ПЕРЕД закрывающим тегом </body> -->
+
+<!-- Модальное окно авторизации -->
+<div id="authModal" class="auth-modal" style="display: none;">
+  <div class="auth-modal-overlay" onclick="closeAuthModal()"></div>
+  <div class="auth-modal-content">
+    <button class="auth-modal-close" onclick="closeAuthModal()" aria-label="Закрыть">
+      ✕
+    </button>
+    
+    <div class="auth-modal-header">
+      <div class="auth-modal-icon">🫁</div>
+      <h2>Реабилитация лёгких</h2>
+      <p>Профессиональная программа восстановления</p>
+    </div>
+
+    <div class="auth-modal-body">
+      <div class="auth-benefit">
+        <span class="benefit-icon">✅</span>
+        <span>7 уроков с экспертами</span>
+      </div>
+      <div class="auth-benefit">
+        <span class="benefit-icon">✅</span>
+        <span>Персональный прогресс</span>
+      </div>
+      <div class="auth-benefit">
+        <span class="benefit-icon">✅</span>
+        <span>Сертификат о прохождении</span>
+      </div>
+    </div>
+
+    <div class="auth-modal-buttons">
+      <a href="auth.html?mode=register" class="auth-btn auth-btn-primary">
+        Начать бесплатно
+      </a>
+      <a href="auth.html?mode=login" class="auth-btn auth-btn-secondary">
+        У меня уже есть аккаунт
+      </a>
+    </div>
+
+    <p class="auth-modal-footer">
+      Нажмите ESC чтобы закрыть
+    </p>
+  </div>
+</div>
+
+<style>
+/* Модальное окно */
+.auth-modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.auth-modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+
+.auth-modal-content {
+  position: relative;
+  background: white;
+  margin: 5% auto;
+  padding: 0;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.auth-modal-close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: rgba(148, 163, 184, 0.1);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #64748b;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-modal-close:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--primary);
+  transform: rotate(90deg);
+}
+
+.auth-modal-header {
+  text-align: center;
+  padding: 50px 40px 30px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.auth-modal-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+  animation: bounce 2s infinite;
+}
+
+.auth-modal-header h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.auth-modal-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 16px;
+}
+
+.auth-modal-body {
+  padding: 30px 40px;
+}
+
+.auth-benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #334155;
+}
+
+.benefit-icon {
+  font-size: 20px;
+}
+
+.auth-modal-buttons {
+  padding: 0 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-btn {
+  display: block;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.auth-btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+}
+
+.auth-btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+.auth-btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.auth-btn-secondary:hover {
+  background: rgba(59, 130, 246, 0.05);
+  transform: translateY(-2px);
+}
+
+.auth-modal-footer {
+  text-align: center;
+  padding: 0 40px 30px;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to { 
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+  .auth-modal-content {
+    margin: 10% auto;
+    width: 95%;
+  }
+
+  .auth-modal-header {
+    padding: 40px 30px 25px;
+  }
+
+  .auth-modal-header h2 {
+    font-size: 24px;
+  }
+
+  .auth-modal-body {
+    padding: 25px 30px;
+  }
+
+  .auth-modal-buttons {
+    padding: 0 30px 25px;
+  }
+
+  .auth-modal-footer {
+    padding: 0 30px 25px;
+  }
+}
+</style>
+
+<script>
+// Управление модальным окном
+function showAuthModal() {
+  const user = localStorage.getItem('user');
+  
+  if (!user) {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    
+    // Фокус на модальном окне для доступности
+    modal.focus();
+  }
+}
+
+function closeAuthModal() {
+  const modal = document.getElementById('authModal');
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+// Закрытие по ESC
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeAuthModal();
+  }
+});
+
+// Показ модального окна с задержкой
+window.addEventListener('load', function() {
+  setTimeout(showAuthModal, 800);
+});
+</script>
+
+  <header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <a href="index.html">Реабилитация лёгких</a>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="education.html">Обучение</a>
+      <a href="news.html">Новости</a> 
+      <a href="profile.html">Личный кабинет</a>
+    </nav>
+
+    <div class="burger" onclick="toggleMenu()">☰</div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Главная</a>
+    <a href="education.html">Обучение</a>
+    <a href="news.html">Новости</a> 
+    <a href="profile.html">Личный кабинет</a>
+  </div>
+</header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Программа реабилитации после рака лёгких</h1>
+      <p>Образовательная платформа для комплексного восстановления</p>
+      <div style="margin-top: 30px;">
+        <a href="education.html" class="btn">Начать обучение</a>
+        <a href="auth.html" class="btn" style="background: white; color: var(--primary); border: 2px solid var(--primary);">Войти / Регистрация</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="advantages">
+    <div class="container">
+      <h2 class="section-title">Преимущества программы</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>🔬 Научная база</h3>
+          <p>
+            Материалы основаны на актуальных клинических рекомендациях 
+            Минздрава РК, ESMO и международных медицинских исследованиях.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>📚 Доступные материалы</h3>
+          <p>
+            Бесплатный доступ ко всем образовательным модулям 
+            для пациентов и медицинских специалистов.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🎯 Пошаговая структура</h3>
+          <p>
+            7 последовательных уроков с практическими рекомендациями, 
+            видеоматериалами и итоговой аттестацией.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>👨‍⚕️ Экспертная команда</h3>
+          <p>
+            Разработано ведущими онкологами и специалистами 
+            по реабилитации из Казахстана и Кыргызстана.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>📱 Удобный формат</h3>
+          <p>
+            Учитесь в удобном темпе, отслеживайте прогресс, 
+            получите сертификат о прохождении курса.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🏆 Сертификация</h3>
+          <p>
+            После успешного завершения курса получите 
+            официальный сертификат в формате PDF.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="container">
+      <h2 class="section-title">Как проходит обучение</h2>
+
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>Регистрация</h4>
+          <p>Создайте бесплатный аккаунт на платформе для доступа к материалам и отслеживания прогресса.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>Пройдите уроки</h4>
+          <p>Изучите 7 образовательных модулей с подробной информацией о реабилитации после лечения рака лёгких.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>Пройдите тест</h4>
+          <p>Проверьте свои знания с помощью итогового тестирования по всем темам курса.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4>Получите сертификат</h4>
+          <p>Скачайте образовательный сертификат о прохождении курса в формате PDF.</p>
+        </div>
+
+      </div>
+
+      <div style="text-align:center; margin-top:50px;">
+        <a href="education.html" class="btn">Перейти к обучению</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ ОБ АВТОРАХ -->
+  <section style="padding: 80px 0; background: #f0f7ff;">
+    <div class="container">
+      <h2 class="section-title">Авторы проекта</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+        
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">Әділғазыұлы Шыңғыс</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            Врач онколог-хирург, магистр медицины<br>
+            PhD докторант
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">Булегенов Толкын Алпысбаевич</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            Доктор медицинских наук, профессор кафедры госпитальной хирургии, 
+            анестезиологии и реаниматологии НАО «Медицинский университет Семей»
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">Джусупов Кенешбек Осконбаевич</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            Ассоциированный профессор, заведующий кафедрой общественного здоровья 
+            и здравоохранения Международной высшей школы медицины 
+            АК «Международный университет Кыргызстана»
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">Адылханов Тасболат Алпысбесович</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            Доктор медицинских наук, профессор, 
+            главный консультант по онкологии Национального научного онкологического центра
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">Медеулова Айгуль Рахмановна</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            PhD, ассоциированный профессор, завкаф оториноларингологии НАО КазНМУ им С.Асфендиярова, 
+            зав лор отд Университетской клиники Аксай
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">Токенова Жаннур Нурлановна</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            Врач оториноларинголог-сурдолог КГП на ПхВ ВКОБ, 
+            магистр, ассистент кафедры НАО МУС
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- СТАТИСТИКА -->
+  <section style="padding: 60px 0; background: white;">
+    <div class="container">
+      <h2 class="section-title">Наша платформа в цифрах</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; margin-top: 40px;">
+        
+        <div>
+          <div style="font-size: 48px; font-weight: bold; color: var(--primary);">7</div>
+          <p style="color: #666; margin-top: 10px;">Образовательных модулей</p>
+        </div>
+
+        <div>
+          <div style="font-size: 48px; font-weight: bold; color: var(--primary);">100%</div>
+          <p style="color: #666; margin-top: 10px;">Бесплатный доступ</p>
+        </div>
+
+        <div>
+          <div style="font-size: 48px; font-weight: bold; color: var(--primary);">6</div>
+          <p style="color: #666; margin-top: 10px;">Экспертов-разработчиков</p>
+        </div>
+
+        <div>
+          <div style="font-size: 48px; font-weight: bold; color: var(--primary);">24/7</div>
+          <p style="color: #666; margin-top: 10px;">Доступ к материалам</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#0D47A1; color:white; text-align:center; padding:40px 20px; margin-top:0;">
+    <div style="max-width: 800px; margin: auto;">
+      <h3 style="margin-bottom: 20px;">Образовательный проект по реабилитации лёгких</h3>
+      <p style="margin-bottom: 15px; opacity: 0.9;">
+        Email: info@rehab-lung.kz | Телефон: +7 (700) 000 00 00
+      </p>
+      <p style="font-size: 14px; opacity: 0.7;">
+        © 2026 Все права защищены. Проект носит образовательный характер и не заменяет консультацию врача.
+      </p>
+    </div>
+  </footer>
+
+<script src="menu.js"></script>
+<script>
+// Проверка авторизации и обновление навигации
+window.addEventListener('load', () => {
+  const user = getCurrentUser();
+  if (user) {
+    updateNavigation();
+  }
+});
+</script>
+</body>
+</html>
